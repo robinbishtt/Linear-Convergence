@@ -1,7 +1,5 @@
 # Riemannian Chirplet Pursuit (RCP)
 
-## A Riemannian Optimization Framework for Adaptive Chirplet Decomposition
-
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![NumPy](https://img.shields.io/badge/numpy-1.26+-orange.svg)](https://numpy.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -11,8 +9,6 @@
 ## Overview
 
 This repository contains a complete implementation of the **Riemannian Chirplet Pursuit (RCP)** algorithm proposed in the paper:
-
-> **"A Riemannian Optimization Framework for Adaptive Chirplet Decomposition with Linear Convergence Guarantees"**
 
 RCP is the first Riemannian gradient descent framework for adaptive chirplet pursuit that directly optimizes over the product manifold of chirplet parameters. By exploiting the geometric structure of the Stiefel manifold, RCP achieves linear convergence to an epsilon-optimal decomposition under a novel chirplet manifold restricted strong convexity (C-RSC) condition.
 
@@ -87,7 +83,7 @@ rcp/
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/robinbishtt/Linear-Convergence
 cd rcp
 
 # Install dependencies
@@ -421,10 +417,10 @@ This implementation uses **NumPy** (the paper's original implementation was in M
 If you use this code in your research, please cite:
 
 ```bibtex
-@article{rcp2024,
+@article{rcp2026,
   title={A Riemannian Optimization Framework for Adaptive Chirplet Decomposition with Linear Convergence Guarantees},
   journal={IEEE Signal Processing Letters},
-  year={2024},
+  year={2026},
   note={Submitted}
 }
 ```
