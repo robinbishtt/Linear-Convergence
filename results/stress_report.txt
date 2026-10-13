@@ -1,0 +1,182 @@
+Prefilter band estimation failed (family, SNR): count -> {(6, 0): 1}
+
+Entry = mean(best of OMP/MP/VMD NMSE - RCP NMSE) in dB over trials; >0 means RCP is better.
+In brackets: fraction of trials where RCP is the best of the four fixed-K methods.
+
+=== 1 linear chirp ===
+SNR\K                1             2             3             4             5             6             8            10            12
+  0 dB     +0.1 [1.00]   +1.2 [1.00]   +5.0 [1.00]   +1.4 [0.83]   +0.7 [0.83]   +0.3 [0.67]   -0.3 [0.50]   -0.4 [0.33]   -0.3 [0.17]
+  5 dB     +0.2 [1.00]   +1.5 [1.00]   +6.3 [1.00]   +3.0 [0.83]   +0.9 [0.83]   -0.0 [0.67]   -0.7 [0.17]   -0.5 [0.17]   -0.5 [0.17]
+ 10 dB     +0.2 [1.00]   +1.6 [1.00]   +8.4 [1.00]   +5.9 [1.00]   +3.5 [1.00]   +2.4 [1.00]   -0.7 [0.33]   -1.2 [0.17]   -1.0 [0.17]
+ 20 dB     +0.2 [1.00]   +1.6 [1.00]   +8.9 [1.00]   +7.7 [1.00]   +7.6 [1.00]   +7.0 [1.00]   +5.9 [1.00]   +1.5 [0.67]   +0.2 [0.67]
+ 30 dB     +0.2 [1.00]   +1.6 [1.00]   +8.9 [1.00]   +7.8 [1.00]   +8.0 [1.00]   +9.0 [1.00]  +10.6 [1.00]   +8.8 [1.00]   +5.3 [1.00]
+
+=== 2 crossing chirps ===
+SNR\K                1             2             3             4             5             6             8            10            12
+  0 dB     +0.0 [0.67]   -0.1 [0.50]   +0.1 [0.67]   +0.4 [0.83]   +0.3 [0.67]   +0.6 [0.83]   -0.3 [0.17]   -0.5 [0.00]   -0.3 [0.17]
+  5 dB     +0.1 [1.00]   +0.1 [0.83]   +0.4 [1.00]   +0.8 [1.00]   +1.7 [1.00]   +1.2 [0.83]   +1.0 [0.83]   +0.4 [0.67]   +0.1 [0.50]
+ 10 dB     +0.1 [1.00]   +0.1 [1.00]   +0.3 [1.00]   +0.8 [1.00]   +2.5 [1.00]   +4.4 [1.00]   +4.0 [1.00]   +2.8 [1.00]   +1.6 [1.00]
+ 20 dB     +0.1 [1.00]   +0.1 [1.00]   +0.3 [1.00]   +0.8 [1.00]   +2.7 [1.00]   +3.3 [1.00]   +8.2 [1.00]   +7.1 [1.00]   +7.2 [1.00]
+ 30 dB     +0.1 [1.00]   +0.1 [1.00]   +0.3 [1.00]   +0.9 [1.00]   +2.7 [1.00]   +3.4 [1.00]   +9.2 [1.00]   +7.4 [1.00]   +8.9 [1.00]
+
+=== 3 bat sweep + harmonics ===
+SNR\K                1             2             3             4             5             6             8            10            12
+  0 dB     -0.0 [0.33]   +1.1 [1.00]   +0.4 [0.83]   +0.6 [0.83]   +1.0 [1.00]   +0.7 [1.00]   -0.0 [0.50]   -0.2 [0.50]   -0.3 [0.50]
+  5 dB     +0.0 [0.67]   +1.6 [1.00]   +0.9 [1.00]   +1.0 [1.00]   +2.0 [1.00]   +1.8 [1.00]   +2.2 [1.00]   +0.4 [0.83]   +0.1 [0.67]
+ 10 dB     +0.0 [0.83]   +1.3 [1.00]   +0.6 [1.00]   +0.7 [1.00]   +2.4 [1.00]   +2.0 [1.00]   +3.5 [1.00]   +2.2 [1.00]   +1.3 [0.83]
+ 20 dB     +0.0 [1.00]   +1.4 [1.00]   +1.0 [1.00]   +0.8 [1.00]   +2.7 [1.00]   +2.0 [1.00]   +6.6 [1.00]   +5.5 [1.00]   +4.6 [1.00]
+ 30 dB     +0.0 [1.00]   +1.4 [1.00]   +1.2 [1.00]   +0.7 [1.00]   +2.5 [1.00]   +1.8 [1.00]   +6.3 [1.00]   +5.9 [1.00]   +6.5 [1.00]
+
+=== 4 stationary tones ===
+SNR\K                1             2             3             4             5             6             8            10            12
+  0 dB     +0.2 [1.00]   +0.2 [0.67]   +0.6 [0.83]   -4.0 [0.17]   -0.8 [0.67]   -0.1 [0.33]   +0.5 [0.67]   +0.4 [0.67]   -0.1 [0.50]
+  5 dB     +0.2 [1.00]   +0.4 [1.00]   +0.6 [1.00]   -8.8 [0.00]   -5.6 [0.00]   -4.3 [0.00]   +0.4 [0.50]   +0.5 [1.00]   +0.7 [0.83]
+ 10 dB     +0.1 [0.50]   -0.4 [0.83]   -5.5 [0.33]  -12.5 [0.00]  -11.0 [0.00]   -7.8 [0.00]   -1.3 [0.17]   +2.6 [1.00]   +2.1 [0.83]
+ 20 dB     -0.1 [0.00]   +0.5 [1.00]  -17.8 [0.00]  -10.6 [0.00]   -7.0 [0.00]   -7.2 [0.00]   +3.5 [1.00]   +8.0 [1.00]   +8.3 [1.00]
+ 30 dB     -0.1 [0.00]   +0.6 [1.00]  -18.2 [0.00]   -4.8 [0.50]   -5.2 [0.00]   -1.9 [0.17]   +6.3 [1.00]   +9.4 [1.00]   +8.6 [1.00]
+
+=== 5 sinusoidal FM ===
+SNR\K                1             2             3             4             5             6             8            10            12
+  0 dB     -0.6 [0.00]   -0.0 [0.17]   -0.9 [0.00]   -0.6 [0.33]   -0.9 [0.00]   -0.5 [0.17]   -0.0 [0.50]   -0.1 [0.50]   +0.3 [0.67]
+  5 dB     -0.6 [0.00]   +0.0 [0.83]   -0.7 [0.00]   -0.7 [0.33]   -1.0 [0.00]   -1.5 [0.00]   -0.7 [0.00]   -0.4 [0.17]   +0.2 [0.33]
+ 10 dB     -0.6 [0.00]   -0.3 [0.50]   -0.9 [0.00]   -1.6 [0.00]   -1.1 [0.00]   -1.7 [0.00]   -1.2 [0.00]   -0.4 [0.17]   +0.4 [0.83]
+ 20 dB     -0.6 [0.00]   -0.9 [0.00]   -1.4 [0.00]   -1.5 [0.00]   -1.7 [0.00]   -2.1 [0.00]   -2.4 [0.00]   -0.1 [0.67]   +0.3 [0.83]
+ 30 dB     -0.1 [0.00]   -0.5 [0.00]   -1.1 [0.00]   -2.8 [0.00]   -3.5 [0.00]   -4.1 [0.00]   -5.5 [0.00]   -0.3 [0.17]   -0.7 [0.00]
+
+=== 6 short bursts ===
+SNR\K                1             2             3             4             5             6             8            10            12
+  0 dB     -0.1 [0.17]   -0.2 [0.17]   -0.2 [0.67]   +0.0 [0.67]   +0.0 [0.67]   -0.1 [0.67]   +0.1 [0.67]   +0.1 [0.50]   -0.1 [0.33]
+  5 dB     -0.3 [0.00]   -0.1 [0.33]   -0.3 [0.33]   -0.3 [0.50]   -0.4 [0.33]   -0.1 [0.50]   +0.0 [0.67]   +0.5 [0.83]   +0.9 [1.00]
+ 10 dB     -0.4 [0.33]   -0.4 [0.33]   -1.0 [0.00]   -0.9 [0.17]   -1.0 [0.17]   -0.6 [0.33]   -0.6 [0.33]   -0.6 [0.33]   +0.1 [0.67]
+ 20 dB     -0.1 [0.33]   -0.4 [0.00]   -0.8 [0.00]   -1.0 [0.00]   -1.1 [0.00]   -1.3 [0.00]   -1.6 [0.00]   -1.0 [0.17]   -0.2 [0.67]
+ 30 dB     -0.6 [0.00]   -0.9 [0.17]   -1.5 [0.17]   -2.2 [0.00]   -2.6 [0.00]   -3.2 [0.00]   -2.6 [0.00]   -1.9 [0.33]   +0.0 [0.33]
+
+=== 7 bat fundamental, prefiltered ===
+SNR\K                1             2             3             4             5             6             8            10            12
+  0 dB     -0.0 [0.40]   +3.0 [1.00]   -3.5 [0.20]   -1.9 [0.00]   -0.6 [0.20]   -1.0 [0.00]   -0.5 [0.20]   -0.5 [0.20]   -0.5 [0.20]
+  5 dB     -0.2 [0.00]   +3.6 [1.00]   +4.4 [1.00]   +2.4 [1.00]   +0.5 [0.50]   +0.0 [0.33]   -0.5 [0.33]   -0.1 [0.50]   -0.3 [0.33]
+ 10 dB     -0.2 [0.00]   +3.3 [1.00]   +6.5 [1.00]   +3.3 [1.00]   +1.9 [1.00]   +1.3 [1.00]   +0.4 [0.67]   -0.2 [0.50]   -0.4 [0.00]
+ 20 dB     -0.2 [0.00]   +3.8 [1.00]   +9.8 [1.00]   +8.9 [1.00]   +8.1 [1.00]   +5.9 [1.00]   +3.6 [1.00]   +1.5 [1.00]   +0.5 [0.67]
+ 30 dB     -0.2 [0.00]   +3.7 [1.00]  +10.2 [1.00]  +10.0 [1.00]   +7.9 [1.00]   +8.1 [1.00]   +6.6 [1.00]   +2.2 [1.00]   +1.7 [1.00]
+
+Cells where the best competitor beats RCP on average by more than 0.5 dB
+  linear chirp                     SNR  5 K=8   RCP  -12.4  OMP  -12.0  MP  -13.2  VMD   -3.7
+  linear chirp                     SNR 10 K=8   RCP  -17.8  OMP  -18.2  MP  -18.1  VMD   -5.3
+  linear chirp                     SNR 10 K=10  RCP  -16.6  OMP  -17.0  MP  -17.7  VMD   -5.6
+  linear chirp                     SNR 10 K=12  RCP  -15.8  OMP  -16.0  MP  -16.8  VMD   -6.7
+  stationary tones                 SNR  0 K=4   RCP   -4.5  OMP   -3.7  MP   -3.8  VMD   -8.2
+  stationary tones                 SNR  0 K=5   RCP   -5.7  OMP   -4.7  MP   -4.7  VMD   -6.5
+  stationary tones                 SNR  5 K=4   RCP   -5.6  OMP   -4.5  MP   -4.5  VMD  -14.4
+  stationary tones                 SNR  5 K=5   RCP   -6.8  OMP   -5.4  MP   -5.3  VMD  -12.4
+  stationary tones                 SNR  5 K=6   RCP   -8.3  OMP   -6.2  MP   -6.2  VMD  -12.6
+  stationary tones                 SNR 10 K=3   RCP   -4.3  OMP   -3.4  MP   -3.4  VMD   -9.5
+  stationary tones                 SNR 10 K=4   RCP   -5.8  OMP   -4.6  MP   -4.5  VMD  -18.3
+  stationary tones                 SNR 10 K=5   RCP   -7.2  OMP   -5.8  MP   -5.6  VMD  -18.1
+  stationary tones                 SNR 10 K=6   RCP   -8.9  OMP   -6.8  MP   -6.6  VMD  -16.7
+  stationary tones                 SNR 10 K=8   RCP  -13.4  OMP   -9.1  MP   -8.8  VMD  -14.7
+  stationary tones                 SNR 20 K=3   RCP   -4.4  OMP   -3.5  MP   -3.4  VMD  -22.2
+  stationary tones                 SNR 20 K=4   RCP   -5.8  OMP   -4.6  MP   -4.5  VMD  -16.5
+  stationary tones                 SNR 20 K=5   RCP   -7.3  OMP   -5.8  MP   -5.5  VMD  -14.4
+  stationary tones                 SNR 20 K=6   RCP   -9.2  OMP   -6.8  MP   -6.5  VMD  -16.4
+  stationary tones                 SNR 30 K=3   RCP   -4.4  OMP   -3.5  MP   -3.4  VMD  -22.5
+  stationary tones                 SNR 30 K=4   RCP   -5.7  OMP   -4.6  MP   -4.5  VMD   -9.1
+  stationary tones                 SNR 30 K=5   RCP   -7.3  OMP   -5.8  MP   -5.6  VMD  -12.5
+  stationary tones                 SNR 30 K=6   RCP   -9.3  OMP   -6.8  MP   -6.5  VMD  -10.1
+  sinusoidal FM                    SNR  0 K=1   RCP   -0.4  OMP   -0.4  MP   -0.4  VMD   -1.0
+  sinusoidal FM                    SNR  0 K=3   RCP   -1.1  OMP   -1.0  MP   -1.0  VMD   -2.0
+  sinusoidal FM                    SNR  0 K=4   RCP   -1.4  OMP   -1.3  MP   -1.2  VMD   -1.9
+  sinusoidal FM                    SNR  0 K=5   RCP   -1.6  OMP   -1.5  MP   -1.3  VMD   -2.4
+  sinusoidal FM                    SNR  0 K=6   RCP   -1.7  OMP   -1.7  MP   -1.7  VMD   -2.2
+  sinusoidal FM                    SNR  5 K=1   RCP   -0.5  OMP   -0.5  MP   -0.5  VMD   -1.1
+  sinusoidal FM                    SNR  5 K=3   RCP   -1.5  OMP   -1.4  MP   -1.4  VMD   -2.1
+  sinusoidal FM                    SNR  5 K=4   RCP   -1.9  OMP   -1.8  MP   -1.9  VMD   -2.6
+  sinusoidal FM                    SNR  5 K=5   RCP   -2.4  OMP   -2.2  MP   -2.2  VMD   -3.3
+  sinusoidal FM                    SNR  5 K=6   RCP   -2.8  OMP   -2.6  MP   -2.5  VMD   -4.3
+  sinusoidal FM                    SNR  5 K=8   RCP   -3.6  OMP   -3.2  MP   -3.2  VMD   -4.4
+  sinusoidal FM                    SNR 10 K=1   RCP   -0.5  OMP   -0.5  MP   -0.5  VMD   -1.1
+  sinusoidal FM                    SNR 10 K=3   RCP   -1.5  OMP   -1.5  MP   -1.4  VMD   -2.3
+  sinusoidal FM                    SNR 10 K=4   RCP   -2.0  OMP   -2.0  MP   -1.9  VMD   -3.6
+  sinusoidal FM                    SNR 10 K=5   RCP   -2.6  OMP   -2.4  MP   -2.3  VMD   -3.6
+  sinusoidal FM                    SNR 10 K=6   RCP   -3.1  OMP   -2.8  MP   -2.6  VMD   -4.7
+  sinusoidal FM                    SNR 10 K=8   RCP   -4.1  OMP   -3.7  MP   -3.3  VMD   -5.2
+  sinusoidal FM                    SNR 20 K=1   RCP   -0.5  OMP   -0.5  MP   -0.5  VMD   -1.1
+  sinusoidal FM                    SNR 20 K=2   RCP   -1.1  OMP   -1.1  MP   -1.1  VMD   -2.0
+  sinusoidal FM                    SNR 20 K=3   RCP   -1.6  OMP   -1.5  MP   -1.5  VMD   -2.9
+  sinusoidal FM                    SNR 20 K=4   RCP   -2.1  OMP   -2.0  MP   -2.0  VMD   -3.6
+  sinusoidal FM                    SNR 20 K=5   RCP   -2.7  OMP   -2.6  MP   -2.4  VMD   -4.4
+  sinusoidal FM                    SNR 20 K=6   RCP   -3.3  OMP   -3.1  MP   -2.8  VMD   -5.4
+  sinusoidal FM                    SNR 20 K=8   RCP   -4.3  OMP   -3.9  MP   -3.5  VMD   -6.7
+  sinusoidal FM                    SNR 30 K=3   RCP   -1.6  OMP   -1.6  MP   -1.5  VMD   -2.7
+  sinusoidal FM                    SNR 30 K=4   RCP   -2.1  OMP   -2.1  MP   -2.0  VMD   -5.0
+  sinusoidal FM                    SNR 30 K=5   RCP   -2.8  OMP   -2.6  MP   -2.5  VMD   -6.3
+  sinusoidal FM                    SNR 30 K=6   RCP   -3.4  OMP   -3.2  MP   -2.9  VMD   -7.5
+  sinusoidal FM                    SNR 30 K=8   RCP   -4.4  OMP   -3.9  MP   -3.6  VMD   -9.9
+  sinusoidal FM                    SNR 30 K=12  RCP   -7.0  OMP   -6.1  MP   -5.4  VMD   -7.8
+  short bursts                     SNR 10 K=3   RCP   -2.1  OMP   -2.0  MP   -1.9  VMD   -3.0
+  short bursts                     SNR 10 K=4   RCP   -2.7  OMP   -2.5  MP   -2.2  VMD   -3.7
+  short bursts                     SNR 10 K=5   RCP   -3.3  OMP   -2.9  MP   -2.7  VMD   -4.3
+  short bursts                     SNR 10 K=6   RCP   -3.9  OMP   -3.4  MP   -3.2  VMD   -4.4
+  short bursts                     SNR 10 K=8   RCP   -5.2  OMP   -4.6  MP   -4.1  VMD   -5.8
+  short bursts                     SNR 10 K=10  RCP   -6.3  OMP   -5.6  MP   -5.2  VMD   -6.9
+  short bursts                     SNR 20 K=3   RCP   -1.7  OMP   -1.6  MP   -1.5  VMD   -2.4
+  short bursts                     SNR 20 K=4   RCP   -2.3  OMP   -2.1  MP   -2.0  VMD   -3.3
+  short bursts                     SNR 20 K=5   RCP   -2.8  OMP   -2.7  MP   -2.5  VMD   -3.9
+  short bursts                     SNR 20 K=6   RCP   -3.6  OMP   -3.2  MP   -3.0  VMD   -4.8
+  short bursts                     SNR 20 K=8   RCP   -4.8  OMP   -4.4  MP   -4.0  VMD   -6.4
+  short bursts                     SNR 20 K=10  RCP   -6.5  OMP   -5.8  MP   -5.1  VMD   -7.4
+  short bursts                     SNR 30 K=1   RCP   -0.7  OMP   -0.7  MP   -0.7  VMD   -1.1
+  short bursts                     SNR 30 K=2   RCP   -1.3  OMP   -1.2  MP   -1.2  VMD   -2.2
+  short bursts                     SNR 30 K=3   RCP   -1.7  OMP   -1.7  MP   -1.6  VMD   -3.2
+  short bursts                     SNR 30 K=4   RCP   -2.2  OMP   -2.1  MP   -2.0  VMD   -4.4
+  short bursts                     SNR 30 K=5   RCP   -2.7  OMP   -2.6  MP   -2.4  VMD   -5.3
+  short bursts                     SNR 30 K=6   RCP   -3.3  OMP   -3.1  MP   -2.9  VMD   -6.4
+  short bursts                     SNR 30 K=8   RCP   -4.6  OMP   -4.3  MP   -3.8  VMD   -7.2
+  short bursts                     SNR 30 K=10  RCP   -6.3  OMP   -5.6  MP   -4.8  VMD   -7.8
+  bat fundamental, prefiltered     SNR  0 K=3   RCP   -6.8  OMP  -10.3  MP   -5.6  VMD   -1.7
+  bat fundamental, prefiltered     SNR  0 K=4   RCP   -5.8  OMP   -6.8  MP   -6.0  VMD   -1.8
+  bat fundamental, prefiltered     SNR  0 K=5   RCP   -5.3  OMP   -5.5  MP   -5.1  VMD   -1.5
+  bat fundamental, prefiltered     SNR  0 K=6   RCP   -5.0  OMP   -4.8  MP   -5.8  VMD   -1.9
+  bat fundamental, prefiltered     SNR  0 K=8   RCP   -4.2  OMP   -4.1  MP   -4.7  VMD   -2.3
+  bat fundamental, prefiltered     SNR  0 K=12  RCP   -2.9  OMP   -2.8  MP   -3.5  VMD   -1.9
+
+Best RCP NMSE over K, versus BP (IST) and the input itself (mean over trials)
+linear chirp                     SNR  0: RCP best  -15.0 dB at K=3  | BP   -1.6 dB (914 atoms) | input   -0.2 dB
+linear chirp                     SNR  5: RCP best  -17.6 dB at K=3  | BP   -7.5 dB (676 atoms) | input   -5.1 dB
+linear chirp                     SNR 10: RCP best  -21.0 dB at K=4  | BP  -14.1 dB (448 atoms) | input  -10.2 dB
+linear chirp                     SNR 20: RCP best  -30.5 dB at K=8  | BP  -24.1 dB (112 atoms) | input  -19.8 dB
+linear chirp                     SNR 30: RCP best  -39.1 dB at K=10 | BP  -24.8 dB (82 atoms) | input  -29.9 dB
+crossing chirps                  SNR  0: RCP best   -8.8 dB at K=5  | BP   -1.5 dB (967 atoms) | input   -0.2 dB
+crossing chirps                  SNR  5: RCP best  -13.0 dB at K=8  | BP   -7.0 dB (741 atoms) | input   -5.0 dB
+crossing chirps                  SNR 10: RCP best  -17.7 dB at K=10 | BP  -13.0 dB (532 atoms) | input   -9.8 dB
+crossing chirps                  SNR 20: RCP best  -25.9 dB at K=12 | BP  -22.0 dB (207 atoms) | input  -19.9 dB
+crossing chirps                  SNR 30: RCP best  -27.5 dB at K=12 | BP  -22.8 dB (171 atoms) | input  -30.0 dB
+bat sweep + harmonics            SNR  0: RCP best  -10.2 dB at K=5  | BP   -1.5 dB (914 atoms) | input   -0.2 dB
+bat sweep + harmonics            SNR  5: RCP best  -13.5 dB at K=8  | BP   -7.1 dB (710 atoms) | input   -5.0 dB
+bat sweep + harmonics            SNR 10: RCP best  -18.1 dB at K=10 | BP  -13.5 dB (494 atoms) | input  -10.2 dB
+bat sweep + harmonics            SNR 20: RCP best  -24.7 dB at K=12 | BP  -20.7 dB (212 atoms) | input  -20.0 dB
+bat sweep + harmonics            SNR 30: RCP best  -27.1 dB at K=12 | BP  -21.2 dB (182 atoms) | input  -30.0 dB
+stationary tones                 SNR  0: RCP best   -7.3 dB at K=8  | BP   -1.1 dB (1012 atoms) | input    0.1 dB
+stationary tones                 SNR  5: RCP best  -12.3 dB at K=10 | BP   -6.8 dB (794 atoms) | input   -5.0 dB
+stationary tones                 SNR 10: RCP best  -16.7 dB at K=10 | BP  -12.8 dB (594 atoms) | input  -10.0 dB
+stationary tones                 SNR 20: RCP best  -22.7 dB at K=12 | BP  -20.9 dB (272 atoms) | input  -20.1 dB
+stationary tones                 SNR 30: RCP best  -23.6 dB at K=12 | BP  -21.8 dB (234 atoms) | input  -29.9 dB
+sinusoidal FM                    SNR  0: RCP best   -3.2 dB at K=12 | BP   -0.9 dB (1128 atoms) | input   -0.0 dB
+sinusoidal FM                    SNR  5: RCP best   -5.4 dB at K=12 | BP   -6.3 dB (964 atoms) | input   -4.9 dB
+sinusoidal FM                    SNR 10: RCP best   -6.7 dB at K=12 | BP  -12.1 dB (763 atoms) | input  -10.1 dB
+sinusoidal FM                    SNR 20: RCP best   -6.9 dB at K=12 | BP  -21.1 dB (466 atoms) | input  -19.9 dB
+sinusoidal FM                    SNR 30: RCP best   -7.0 dB at K=12 | BP  -22.8 dB (414 atoms) | input  -29.9 dB
+short bursts                     SNR  0: RCP best   -3.6 dB at K=10 | BP   -1.0 dB (1184 atoms) | input   -0.0 dB
+short bursts                     SNR  5: RCP best   -7.3 dB at K=12 | BP   -6.7 dB (969 atoms) | input   -5.3 dB
+short bursts                     SNR 10: RCP best   -7.7 dB at K=12 | BP  -12.2 dB (771 atoms) | input   -9.9 dB
+short bursts                     SNR 20: RCP best   -8.0 dB at K=12 | BP  -20.7 dB (532 atoms) | input  -19.9 dB
+short bursts                     SNR 30: RCP best   -7.8 dB at K=12 | BP  -22.5 dB (554 atoms) | input  -30.0 dB
+bat fundamental, prefiltered     SNR  0: RCP best  -10.5 dB at K=2  | BP   -0.4 dB (812 atoms) | input    0.8 dB
+bat fundamental, prefiltered     SNR  5: RCP best  -18.3 dB at K=3  | BP  -13.7 dB (155 atoms) | input  -12.2 dB
+bat fundamental, prefiltered     SNR 10: RCP best  -22.0 dB at K=3  | BP  -19.0 dB (114 atoms) | input  -17.3 dB
+bat fundamental, prefiltered     SNR 20: RCP best  -29.9 dB at K=8  | BP  -23.1 dB (90 atoms) | input  -26.7 dB
+bat fundamental, prefiltered     SNR 30: RCP best  -34.8 dB at K=8  | BP  -23.7 dB (83 atoms) | input  -33.4 dB
+
+Run time per call (s)
+K=4: RCP 0.32  OMP 0.04  MP 0.02  VMD 0.03
+K=12: RCP 0.91  OMP 0.13  MP 0.06  VMD 0.15
+BP (IST): 9.13
