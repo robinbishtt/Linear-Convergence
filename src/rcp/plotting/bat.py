@@ -61,7 +61,7 @@ def plot_heatmaps(
     panels += [(m, rec[m]) for m in METHOD_ORDER]
     panels.append(("RCP residual", ref - rec["RCP"]))
     maps = [stft_magnitude(sig, fs_eq, fmax) for _, sig in panels]
-    peak = maps[1][2].max()
+    peak = np.max(maps[1][2])
     fig, axes = plt.subplots(2, 4, figsize=(15.5, 7.6), sharex=True, sharey=True, layout="constrained")
     im = None
     for i, (ax, (name, _), (t, f, a)) in enumerate(zip(axes.ravel(), panels, maps, strict=True)):
@@ -78,6 +78,7 @@ def plot_heatmaps(
         ax.set_xlabel("Time (ms)")
     for ax in axes[:, 0]:
         ax.set_ylabel("Frequency (kHz)")
+    assert im is not None
     cb = fig.colorbar(im, ax=axes, shrink=0.85, pad=0.01)
     cb.set_label("Magnitude relative to the reference peak (dB)")
     cb.ax.tick_params(labelsize=11, colors=INK2)

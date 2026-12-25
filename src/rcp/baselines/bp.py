@@ -9,7 +9,7 @@ from rcp.atoms import chirplet_atom
 from rcp.constants import FS, SIGMA, N
 
 
-def soft_threshold(z: NDArray[np.generic], thr: float) -> NDArray[np.generic]:
+def soft_threshold(z: NDArray[np.complex128], thr: float) -> NDArray[np.complex128]:
     """Complex soft-thresholding operator (proximal map of ``thr * |z|``)."""
     az = np.abs(z)
     return np.where(az > thr, (1.0 - thr / np.maximum(az, 1e-300)) * z, 0.0)
@@ -37,14 +37,14 @@ def bp_ista(
     """Solve ``min 0.5 ||s - D a||^2 + lam ||a||_1`` by ISTA."""
     m = dictionary.shape[1]
     if lipschitz is None:
-        x = np.random.default_rng(0).standard_normal(m).astype(np.complex64)
+        x = np.asarray(np.random.default_rng(0).standard_normal(m), dtype=np.complex64)
         for _ in range(30):
             w = dictionary.conj().T @ (dictionary @ x)
             nrm = np.linalg.norm(w)
             if nrm > 0:
                 x = w / nrm
         lipschitz = float(np.real(np.vdot(x, dictionary.conj().T @ (dictionary @ x)))) * 1.02
-    a = np.zeros(m, dtype=np.complex128)
+    a: NDArray[np.complex128] = np.zeros(m, dtype=np.complex128)
     hist, hist_obj = [], []
     for _ in range(max_iter):
         r = s - dictionary @ a

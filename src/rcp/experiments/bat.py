@@ -89,7 +89,7 @@ def run_trial(
         res[m] = {"A": nmse_db(s, recon[m]), "C": nmse_db(sf, recon_f[m])}
         for o in orders:
             res[m][o] = nmse_db(refs[o], recon[m])
-        if truth is not None:
+        if truth is not None and truth_f is not None:
             res[m]["T"] = nmse_db(truth, recon[m])
             res[m]["TC"] = nmse_db(truth_f, recon_f[m])
     acc = nmse_db(truth, refs[MAIN_ORDER]) if truth is not None else None
@@ -218,6 +218,7 @@ def run_bat(cfg: BatConfig, tee: Tee | None = None) -> list[str]:
                 if acc is not None:
                     accs.append(acc)
             else:
+                assert xs is not None
                 x_i = xs
                 res, bd, _ = run_trial(x_i, None, fs_eq, k, g, band, orders, sg)
             results.append(res)
@@ -275,7 +276,11 @@ def run_bat(cfg: BatConfig, tee: Tee | None = None) -> list[str]:
             files.append(p)
     else:
         print("\nNMSE graph skipped: pass at least three K values, for example --k 1 2 3 4 6 8")
-    x_h = simulate_bat_call(cfg.snr, np.random.default_rng(SEED)).noisy if cfg.sim else xs
+    if cfg.sim:
+        x_h = simulate_bat_call(cfg.snr, np.random.default_rng(SEED)).noisy
+    else:
+        assert xs is not None
+        x_h = xs
     sg0 = cfg.sigma[0]
     filtered = cfg.fig_input == "filtered"
     s_h, ref_h, rec_h, bd_h = reconstructions(x_h, fs_eq, band, cfg.kfig, grids[sg0], sg0, filtered)

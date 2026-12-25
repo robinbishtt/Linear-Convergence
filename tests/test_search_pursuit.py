@@ -94,3 +94,37 @@ def test_grids_shapes(coarse_spec):
 def test_gridspec_is_frozen():
     with pytest.raises(AttributeError):
         GridSpec().n_c = 3
+
+
+def test_rcp_accepts_omp_theta_init(grids, two_chirps):
+    s, _ = two_chirps
+    from rcp.baselines import omp
+
+    theta = omp(s, 2, grids.t_omp, grids.c, grids.f_omp, 0.1)[1]
+    out = rcp(
+        s,
+        2,
+        grids.t_rcp,
+        grids.c,
+        grids.f_rcp,
+        sigma=0.1,
+        max_iter=150,
+        theta_init=theta,
+    )
+    assert out.theta.shape == (2, 3)
+    assert np.all(np.isfinite(out.reconstruction))
+    assert nmse_db(s, out.reconstruction) < 0.0
+
+
+def test_rcp_rejects_wrong_theta_init_shape(grids, two_chirps):
+    s, _ = two_chirps
+    with pytest.raises(ValueError, match="theta_init"):
+        rcp(
+            s,
+            2,
+            grids.t_rcp,
+            grids.c,
+            grids.f_rcp,
+            sigma=0.1,
+            theta_init=np.zeros((1, 3)),
+        )

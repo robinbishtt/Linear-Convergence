@@ -1,0 +1,8 @@
+{
+  "name": "omp_init_0.075",
+  "initialization": "omp",
+  "sigma": 0.075,
+  "max_iter": 150,
+  "k": [12, 16, 24, 32],
+  "note": "Real-sample-specific configuration; not a uniformly SOTA-best default."
+}

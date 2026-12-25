@@ -105,6 +105,6 @@ def simulate_bat_call(snr_db: float, rng: np.random.Generator) -> SimulatedCall:
     phase = 2 * PI * np.log((a + k * t) / a) / k
     env = sps.windows.tukey(N, 0.6)
     fund = H_AMP[0] * env * np.cos(phase)
-    total = sum(h * env * np.cos((i + 1) * phase) for i, h in enumerate(H_AMP))
+    total = sum((h * env * np.cos((i + 1) * phase) for i, h in enumerate(H_AMP)), start=np.zeros(N))
     sigma = np.sqrt(np.mean(total**2) / 10.0 ** (snr_db / 10.0))
     return SimulatedCall(total + sigma * rng.standard_normal(N), fund, total)

@@ -237,7 +237,7 @@ def plot_timefreq(examples: Sequence[ExampleTrial], path: str) -> None:
             else (1.0, 1.0, "Time (s)", "Frequency (Hz)")
         )
         sigs = (ex.truth, ex.s, ex.recon["RCP"], ex.recon[ex.other])
-        ref = stft_magnitude(ex.truth, fs)[2].max()
+        ref = np.max(stft_magnitude(ex.truth, fs)[2])
         fmax = 0.5 * fs * (0.5 if ex.is_bat else 1.0)
         for j, sg in enumerate(sigs):
             ax = axs[i, j]
@@ -267,9 +267,10 @@ def plot_timefreq(examples: Sequence[ExampleTrial], path: str) -> None:
                     color=INK,
                     bbox={"fc": SURFACE, "ec": "none", "alpha": 0.85, "pad": 1.5},
                 )
+    assert im is not None
     cb = fig.colorbar(im, ax=axs, location="right", shrink=0.5, pad=0.02)
     cb.set_label("Magnitude relative to the noise-free peak (dB)")
-    cb.outline.set_visible(False)
+    plt.setp(cb.outline, visible=False)
     cb.ax.tick_params(colors=INK2, length=0)
     fig.suptitle("Time-frequency maps of the signal families (input SNR 10 dB)", fontsize=14)
     fig.savefig(path, dpi=220)

@@ -252,19 +252,19 @@ def stress_report(res: StressResults) -> str:
         for s in snrs:
             for k in ks:
                 if res.advantage(f, s, k)[0] < -0.5:
-                    mu = np.nanmean(res.errors(f, s, k), axis=0)
+                    mean_nmse = np.nanmean(res.errors(f, s, k), axis=0)
                     out.append(
                         f"  {FAMILIES[f]:<32s} SNR {s:>2d} K={k:<2d}  "
-                        + "  ".join(f"{m} {v:6.1f}" for m, v in zip(FIXED_K_METHODS, mu, strict=True))
+                        + "  ".join(f"{m} {v:6.1f}" for m, v in zip(FIXED_K_METHODS, mean_nmse, strict=True))
                     )
     out += ["", "Best RCP NMSE over K, versus BP (IST) and the input itself (mean over trials)"]
     for f in res.families:
         for s in snrs:
-            mu = np.array([np.nanmean(res.errors(f, s, k)[:, 0]) for k in ks])
+            best_nmse = np.array([np.nanmean(res.errors(f, s, k)[:, 0]) for k in ks])
             bp, nz = res.bp(f, s)
             out.append(
-                f"{FAMILIES[f]:<32s} SNR {s:>2d}: RCP best {mu.min():6.1f} dB "
-                f"at K={ks[int(np.argmin(mu))]:<2d} "
+                f"{FAMILIES[f]:<32s} SNR {s:>2d}: RCP best {np.min(best_nmse):6.1f} dB "
+                f"at K={ks[int(np.argmin(best_nmse))]:<2d} "
                 f"| BP {bp:6.1f} dB ({nz:.0f} atoms) | input {res.noisy(f, s):6.1f} dB"
             )
     out += ["", "Run time per call (s)"]

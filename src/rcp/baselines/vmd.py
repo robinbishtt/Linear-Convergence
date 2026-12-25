@@ -9,7 +9,7 @@ from rcp.constants import PI
 
 
 def vmd(
-    f: NDArray[np.generic],
+    f: NDArray[np.float64] | NDArray[np.complex128],
     k: int,
     alpha: float = 500.0,
     tau: float = 0.3,
@@ -24,7 +24,7 @@ def vmd(
     mag = np.abs(spec)
     mag[pos] = mag[pos] / max(mag[pos].max(), 1e-300)
     band = omega[pos & (mag > 0.05)]
-    lo, hi = (band.min(), band.max()) if band.size else (0.1 * PI, 0.9 * PI)
+    lo, hi = (np.min(band), np.max(band)) if band.size else (0.1 * PI, 0.9 * PI)
     centers0 = np.linspace(lo, hi, k + 2)[1:-1]
     best = None
     best_res = np.inf

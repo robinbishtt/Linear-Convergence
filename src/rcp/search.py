@@ -97,11 +97,11 @@ class Grids:
         from rcp.baselines.bp import build_dictionary
 
         spec = spec or GridSpec()
-        c = np.linspace(-spec.c_max, spec.c_max, spec.n_c)
+        c = np.linspace(-spec.c_max, spec.c_max, spec.n_c, dtype=np.float64)
         return cls(
-            t_rcp=np.linspace(0.03 * T, 0.97 * T, spec.n_t_rcp),
+            t_rcp=np.linspace(0.03 * T, 0.97 * T, spec.n_t_rcp, dtype=np.float64),
             f_rcp=f_bins_from_range(4.0, 252.0, spec.n_f_rcp),
-            t_omp=np.linspace(0.02 * T, 0.98 * T, spec.n_t_omp),
+            t_omp=np.linspace(0.02 * T, 0.98 * T, spec.n_t_omp, dtype=np.float64),
             f_omp=np.arange(4, 253),
             c=c,
             dictionary=build_dictionary(

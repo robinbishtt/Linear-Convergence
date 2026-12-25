@@ -153,6 +153,7 @@ def rcp(
     record: bool = False,
     mode: Mode = "gn",
     n_replace: int = 1,
+    theta_init: ArrayLike | None = None,
 ) -> PursuitResult:
     """Decompose ``s`` into ``k`` chirplets."""
     if len(s) != N:
@@ -160,12 +161,20 @@ def rcp(
     if k < 1:
         raise ValueError("k must be at least 1")
 
-    theta = np.zeros((k, 3))
-    r = s.copy()
-    for j in range(k):
-        t0, f0, c, _ = grid_search_atom(r, t_grid, c_grid, f_bins, sigma)
-        theta[j] = (t0, f0, c)
-        atoms = build_atoms(theta[: j + 1], sigma)
+    if theta_init is None:
+        theta = np.zeros((k, 3))
+        r = s.copy()
+        for j in range(k):
+            t0, f0, c, _ = grid_search_atom(r, t_grid, c_grid, f_bins, sigma)
+            theta[j] = (t0, f0, c)
+            atoms = build_atoms(theta[: j + 1], sigma)
+            alpha = solve_amplitudes(atoms, s, rho, lam, delta)
+            r = s - atoms @ alpha
+    else:
+        theta = np.asarray(theta_init, dtype=float).copy()
+        if theta.shape != (k, 3):
+            raise ValueError(f"theta_init must have shape {(k, 3)}, got {theta.shape}")
+        atoms = build_atoms(theta, sigma)
         alpha = solve_amplitudes(atoms, s, rho, lam, delta)
         r = s - atoms @ alpha
 

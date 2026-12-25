@@ -32,7 +32,7 @@ def solve_amplitudes(
                 alpha = alpha_new
                 break
             alpha = alpha_new
-    return alpha
+    return np.asarray(alpha, dtype=np.complex128)
 
 
 def profile_objective(
