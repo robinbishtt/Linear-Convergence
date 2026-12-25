@@ -171,9 +171,11 @@ def rcp(
             alpha = solve_amplitudes(atoms, s, rho, lam, delta)
             r = s - atoms @ alpha
     else:
-        theta = np.asarray(theta_init, dtype=float).copy()
-        if theta.shape != (k, 3):
-            raise ValueError(f"theta_init must have shape {(k, 3)}, got {theta.shape}")
+        initial = np.asarray(theta_init, dtype=float)
+        if initial.shape != (k, 3):
+            raise ValueError(f"theta_init must have shape {(k, 3)}, got {initial.shape}")
+        theta = np.zeros((k, 3))
+        np.copyto(theta, initial)
         atoms = build_atoms(theta, sigma)
         alpha = solve_amplitudes(atoms, s, rho, lam, delta)
         r = s - atoms @ alpha
